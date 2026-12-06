@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MuffinHead Studio — Minecraft videos, plugins, websites & AI apps</title>
+<meta name="description" content="MuffinHead Studio makes animated Minecraft shorts, Paper plugins, server tools, websites and AI apps.">
+<meta property="og:title" content="MuffinHead Studio">
+<meta property="og:description" content="Animated Minecraft shorts, Paper plugins, server tools, websites and AI apps.">
+<meta property="og:image" content="img/blackhole.jpg">
+<link rel="icon" href="img/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0910; --bg2:#13101b; --card:#181422; --line:#2a2438;
+  --text:#efeaf7; --muted:#a59cb8; --red:#ff3b4e; --gold:#ffd23f; --grass:#5fbf3a; --violet:#b07cff;
+  --r:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:16px/1.6 "Space Grotesk",system-ui,sans-serif;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{width:min(1120px,100% - 32px);margin-inline:auto}
+.px{font-family:"Silkscreen",monospace;letter-spacing:.02em}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(11,9,16,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700}
+.brand img{width:36px;height:36px;border-radius:50%;border:2px solid var(--red)}
+nav ul{display:flex;gap:22px;list-style:none}
+nav ul a{text-decoration:none;color:var(--muted);font-size:15px;transition:color .15s}
+nav ul a:hover{color:var(--text)}
+@media (max-width:720px){nav ul{display:none}}
+
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:10px;font-weight:700;text-decoration:none;
+  background:var(--red);color:#fff;box-shadow:0 4px 0 #9e1626;transition:transform .12s ease-out,box-shadow .12s ease-out}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 0 #9e1626}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #9e1626}
+.btn.ghost{background:transparent;border:2px solid var(--line);box-shadow:none;color:var(--text)}
+.btn.ghost:hover{border-color:var(--muted)}
+
+/* hero */
+.hero{position:relative;padding:88px 0 72px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(600px 340px at 78% 30%,rgba(176,124,255,.22),transparent 70%),
+  radial-gradient(500px 300px at 10% 80%,rgba(255,59,78,.16),transparent 70%);pointer-events:none}
+.stars{position:absolute;inset:0;background-image:radial-gradient(1px 1px at 20px 30px,#fff8,transparent),radial-gradient(1px 1px at 140px 90px,#fff6,transparent),radial-gradient(2px 2px at 260px 40px,#fff5,transparent),radial-gradient(1px 1px at 330px 150px,#fff7,transparent);background-size:380px 200px;opacity:.6;pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.tag{display:inline-block;font-size:13px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;color:var(--gold);background:var(--bg2);margin-bottom:20px}
+h1{font-family:"Silkscreen",monospace;font-size:clamp(36px,6vw,64px);line-height:1.05;margin-bottom:20px}
+h1 .r{color:var(--red)} h1 .g{color:var(--gold)}
+.lead{font-size:clamp(17px,2vw,20px);color:var(--muted);max-width:34ch;margin-bottom:28px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.hero-art{position:relative;aspect-ratio:16/10}
+.hero-art img{position:absolute;width:78%;border-radius:12px;border:3px solid #000;box-shadow:0 20px 50px rgba(0,0,0,.6)}
+.hero-art img:nth-child(1){top:0;right:0;transform:rotate(3deg)}
+.hero-art img:nth-child(2){bottom:0;left:0;transform:rotate(-4deg);z-index:2}
+.hero .wrap>*{min-width:0}
+h1,h2{overflow-wrap:anywhere}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr}.hero{padding-top:56px}}
+@media (max-width:560px){h1{font-size:clamp(26px,8.4vw,40px)}h2{font-size:clamp(22px,7vw,32px)}.brand{font-size:14px}nav .btn{display:none}}
+
+/* grass divider */
+.grass{height:18px;background:
+  linear-gradient(90deg,var(--grass) 0 50%,#4aa52c 50%) 0 0/24px 8px repeat-x,
+  linear-gradient(#7a5230,#7a5230) 0 8px/100% 10px no-repeat}
+
+/* stats */
+.stats{background:var(--bg2);padding:36px 0}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;text-align:center}
+.stats b{display:block;font-family:"Silkscreen",monospace;font-size:clamp(28px,4vw,40px);color:var(--gold)}
+.stats span{color:var(--muted);font-size:14px}
+@media (max-width:600px){.stats .wrap{grid-template-columns:repeat(2,1fr);row-gap:24px}}
+
+section{padding:88px 0}
+.head{margin-bottom:40px;max-width:640px}
+.head .k{font-family:"Silkscreen",monospace;color:var(--red);font-size:14px}
+h2{font-family:"Silkscreen",monospace;font-size:clamp(28px,4vw,40px);line-height:1.15;margin:6px 0 12px}
+.head p{color:var(--muted)}
+
+/* services */
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.svc article{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px;transition:transform .18s ease-out,border-color .18s}
+.svc article:hover{transform:translateY(-4px);border-color:#463b5e}
+.ico{width:48px;height:48px;border-radius:10px;display:grid;place-items:center;font-size:24px;margin-bottom:16px;background:#221c30}
+.svc h3{font-size:20px;margin-bottom:8px}
+.svc p{color:var(--muted);font-size:15px;margin-bottom:14px}
+.svc ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.svc li{font-size:12.5px;padding:4px 9px;border-radius:6px;background:#221c30;color:#cfc6e2}
+@media (max-width:900px){.svc{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.svc{grid-template-columns:1fr}}
+
+/* videos */
+.vids{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.vid{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.vid .im{overflow:hidden;aspect-ratio:16/9;background:#000}
+.vid img{width:100%;height:100%;object-fit:cover;transition:transform .35s ease-out}
+.vid:hover img{transform:scale(1.04)}
+.vid div.t{padding:14px 16px}
+.vid h4{font-size:16px}
+.vid p{color:var(--muted);font-size:14px}
+.vid.big{grid-column:span 2;grid-row:span 2}
+.vid.big h4{font-size:20px}
+@media (max-width:900px){.vids{grid-template-columns:1fr 1fr}.vid.big{grid-column:span 2;grid-row:auto}}
+@media (max-width:560px){.vids{grid-template-columns:1fr}.vid.big{grid-column:auto}}
+
+/* project list */
+.alt{background:var(--bg2)}
+.proj{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.p{display:flex;gap:16px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.p .ico{flex:none;margin:0}
+.p h4{font-size:17px;margin-bottom:2px}
+.p p{color:var(--muted);font-size:14.5px}
+.p small{display:inline-block;margin-top:8px;font-size:12px;color:var(--gold)}
+@media (max-width:760px){.proj{grid-template-columns:1fr}}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:s}
+.steps div{border-top:3px solid var(--red);padding-top:16px}
+.steps div::before{counter-increment:s;content:"0" counter(s);font-family:"Silkscreen",monospace;color:var(--red);font-size:22px}
+.steps h4{margin:6px 0 4px;font-size:18px}
+.steps p{color:var(--muted);font-size:15px}
+@media (max-width:800px){.steps{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.steps{grid-template-columns:1fr}}
+
+/* contact */
+.contact{text-align:center;background:linear-gradient(180deg,var(--bg),#1a0d14)}
+.contact h2{font-size:clamp(30px,5vw,52px)}
+.contact p{color:var(--muted);max-width:520px;margin:0 auto 28px}
+.contact .cta{justify-content:center}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .5s ease-out,transform .5s ease-out}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="img/logo.jpg" alt="MuffinHead logo"> MuffinHead Studio</a>
+    <ul>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#videos">Videos</a></li>
+      <li><a href="#builds">Builds</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a class="btn" href="#contact" style="padding:9px 16px">Hire me</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="stars"></div>
+  <div class="wrap">
+    <div>
+      <span class="tag px">★ Open for projects</span>
+      <h1>I build <span class="r">Minecraft</span> stuff &amp; <span class="g">websites</span>.</h1>
+      <p class="lead">Animated Minecraft shorts, custom server plugins, websites and AI apps — made fast, made to look good, made to work.</p>
+      <div class="cta">
+        <a class="btn" href="#contact">Start a project →</a>
+        <a class="btn ghost" href="#videos">See my work</a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <img src="img/ufo_invasion.jpg" alt="UFO Invasion short thumbnail">
+      <img src="img/blackhole.jpg" alt="Black Hole short thumbnail">
+    </div>
+  </div>
+</header>
+<div class="grass"></div>
+
+<div class="stats">
+  <div class="wrap">
+    <div><b>25+</b><span>animated shorts</span></div>
+    <div><b>7</b><span>server plugins &amp; datapacks</span></div>
+    <div><b>12+</b><span>websites &amp; apps</span></div>
+    <div><b>4</b><span>AI agents</span></div>
+  </div>
+</div>
+
+<section id="services">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="k">// what I can do</span>
+      <h2>Services</h2>
+      <p>Tell me the idea. I handle the script, the build, the testing and the finished file.</p>
+    </div>
+    <div class="svc">
+      <article class="reveal"><div class="ico">🎬</div><h3>Minecraft animations</h3>
+        <p>Vertical Shorts/TikToks and long episodes: real game textures, voiced characters, music, captions and a clickable thumbnail.</p>
+        <ul><li>Shorts 30–60 s</li><li>Long-form episodes</li><li>Thumbnails</li><li>Voice-overs</li></ul></article>
+      <article class="reveal"><div class="ico">🧩</div><h3>Server plugins</h3>
+        <p>Custom Paper plugins for your SMP: economies, boss fights, admin panels, anticheat and lag fixes — tested with bots before you get them.</p>
+        <ul><li>Paper / Spigot</li><li>Custom bosses</li><li>Economy</li><li>Optimization</li></ul></article>
+      <article class="reveal"><div class="ico">📣</div><h3>Server trailers &amp; ads</h3>
+        <p>A cinematic trailer for your server with your IP, features and a hype voice — ready for Discord, YouTube and TikTok.</p>
+        <ul><li>Trailer voice</li><li>Feature cards</li><li>1080p</li></ul></article>
+      <article class="reveal"><div class="ico">🌐</div><h3>Websites</h3>
+        <p>Portfolios, landing pages, study sites and hosting sites. Fast, mobile-friendly and published online.</p>
+        <ul><li>Landing pages</li><li>Learning sites</li><li>GitHub Pages</li></ul></article>
+      <article class="reveal"><div class="ico">🤖</div><h3>AI apps &amp; agents</h3>
+        <p>Chat assistants, tutors and agents that pick the best AI model for each question, read files, search the web and use your keys locally.</p>
+        <ul><li>Gemini / OpenAI / Groq / Claude</li><li>Voice</li><li>Tutors</li></ul></article>
+      <article class="reveal"><div class="ico">🛠️</div><h3>Server panels &amp; tools</h3>
+        <p>Web control panels with live console, players, plugin installer and file editor — plus datapacks and PC tune-ups for smoother play.</p>
+        <ul><li>Control panels</li><li>Datapacks</li><li>Lag diagnosis</li></ul></article>
+    </div>
+  </div>
+</section>
+
+<section id="videos" class="alt">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="k">// featured videos</span>
+      <h2>Animated shorts</h2>
+      <p>Noob vs Pro vs Hacker vs GOD — a new disaster every episode, with a hidden Herobrine in every video. From the <a href="https://www.youtube.com/@MuffinHeadGAMESZ" target="_blank" rel="noopener">@MuffinHeadGAMESZ</a> channel.</p>
+    </div>
+    <div class="vids">
+      <div class="vid big reveal"><div class="im"><img src="img/blackhole.jpg" alt="Black Hole" loading="lazy"></div><div class="t"><h4>Black Hole — Who Survives?</h4><p>The noob feeds it dirt, the GOD gives it a cookie and keeps it as a pet.</p></div></div>
+      <div class="vid reveal"><div class="im"><img src="img/ufo_invasion.jpg" alt="UFO Invasion" loading="lazy"></div><div class="t"><h4>UFO Invasion</h4><p>Returned to Earth: TOO DUMB.</p></div></div>
+      <div class="vid reveal"><div class="im"><img src="img/ice_age.jpg" alt="Ice Age" loading="lazy"></div><div class="t"><h4>Ice Age</h4><p>One torch brings summer back.</p></div></div>
+      <div class="vid reveal"><div class="im"><img src="img/earthquake.jpg" alt="Earthquake" loading="lazy"></div><div class="t"><h4>Earthquake</h4><p>GOD zips the ground shut.</p></div></div>
+      <div class="vid reveal"><div class="im"><img src="img/falling_sun.jpg" alt="The Sun is Falling" loading="lazy"></div><div class="t"><h4>The Sun is Falling</h4><p>Blown out like a candle.</p></div></div>
+      <div class="vid reveal"><div class="im"><img src="img/volcano.jpg" alt="Volcano" loading="lazy"></div><div class="t"><h4>Volcano Eruption</h4><p>One cork block. Problem solved.</p></div></div>
+      <div class="vid reveal"><div class="im"><img src="img/hide_and_seek.jpg" alt="Hide and Seek vs Herobrine" loading="lazy"></div><div class="t"><h4>Hide &amp; Seek vs Herobrine</h4><p>Talking characters + a creepy seeker.</p></div></div>
+      <div class="vid reveal"><div class="im"><img src="img/zero_gravity.jpg" alt="Zero Gravity" loading="lazy"></div><div class="t"><h4>Zero Gravity</h4><p>Gravity x100 pulls the moon down.</p></div></div>
+      <div class="vid reveal"><div class="im"><img src="img/steve_myths.jpg" alt="Steve Tries Minecraft Myths" loading="lazy"></div><div class="t"><h4>Steve Tries Minecraft Myths</h4><p>A myth-busting series.</p></div></div>
+      <div class="vid reveal"><div class="im"><img src="img/squad.jpg" alt="The Squad episode 1" loading="lazy"></div><div class="t"><h4>The Squad — Ep. 1</h4><p>6-minute voiced episode.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="builds">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="k">// built &amp; tested</span>
+      <h2>Plugins, sites &amp; apps</h2>
+      <p>A few things already built and working.</p>
+    </div>
+    <div class="proj">
+      <div class="p reveal"><div class="ico">💎</div><div><h4>Treasury</h4><p>Diamond &amp; netherite economy for Paper: floating prices, market, bank, goals, custom items and an AI admin helper.</p><small>Paper plugin</small></div></div>
+      <div class="p reveal"><div class="ico">🧙</div><div><h4>Illusioner Boss</h4><p>A full multi-phase boss fight with its own arena, models, voice and music, plus a resource pack.</p><small>Paper plugin</small></div></div>
+      <div class="p reveal"><div class="ico">⚡</div><div><h4>TickForge</h4><p>Server optimizer: lag finder, freeze detector, spike reports, advisor that fixes configs, HUD and Discord alerts.</p><small>Paper plugin</small></div></div>
+      <div class="p reveal"><div class="ico">🛡️</div><div><h4>Shield Anticheat</h4><p>Anticheat built on GrimAC with an evidence &amp; trust system — about a third less CPU in benchmarks.</p><small>Paper plugin</small></div></div>
+      <div class="p reveal"><div class="ico">🎛️</div><div><h4>DevPanel &amp; Aurora</h4><p>An in-game admin panel for staff without console, and a plugin that makes the whole server look beautiful.</p><small>Paper plugins</small></div></div>
+      <div class="p reveal"><div class="ico">☄️</div><div><h4>Meteor Shower</h4><p>Datapack with random meteor showers, a giant crater event and four legendary tools.</p><small>Datapack</small></div></div>
+      <div class="p reveal"><div class="ico">🖥️</div><div><h4>Server control panel</h4><p>Web panel with live console, players, Modrinth plugin installer, file editor, schedules and alerts.</p><small>Web app</small></div></div>
+      <div class="p reveal"><div class="ico">🔺</div><div><h4>Prism AI Agent</h4><p>AI agent that routes each message to the best model, with files, web research, live canvas, voice and themes.</p><small>AI app</small></div></div>
+      <div class="p reveal"><div class="ico">📐</div><div><h4>Maths &amp; science tutors</h4><p>Study sites with an AI tutor, animated step-by-step answers, voice, practice papers and the whole textbook searchable.</p><small>Websites</small></div></div>
+      <div class="p reveal"><div class="ico">🕌</div><div><h4>Namaz Quest</h4><p>A Duolingo-style app with prayer times, lessons, quizzes, guided prayer and an AI helper.</p><small>Web app</small></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="k">// how it works</span>
+      <h2>From idea to done</h2>
+    </div>
+    <div class="steps">
+      <div class="reveal"><h4>Tell me the idea</h4><p>A video concept, a plugin feature, a website — one line is enough.</p></div>
+      <div class="reveal"><h4>I plan it</h4><p>Script, feature list or page layout, so you know exactly what you'll get.</p></div>
+      <div class="reveal"><h4>I build &amp; test</h4><p>Videos are checked frame by frame, plugins are tested with bots on a real server.</p></div>
+      <div class="reveal"><h4>You get it</h4><p>The finished file, jar or live link — and changes until you're happy.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap reveal">
+    <h2>Got an idea?</h2>
+    <p>Send me a message on YouTube with what you want made — a video, a plugin or a website.</p>
+    <div class="cta">
+      <a class="btn" href="https://www.youtube.com/@MuffinHeadGAMESZ" target="_blank" rel="noopener">▶ @MuffinHeadGAMESZ</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><span>© 2026 MuffinHead Studio</span><span>Not affiliated with Mojang or Microsoft.</span></div>
+</footer>
+
+<script>
+const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+}), { rootMargin: '0px 0px -8% 0px' }) : null;
+document.querySelectorAll('.reveal').forEach((el, i) => {
+  el.style.transitionDelay = (i % 3) * 60 + 'ms';
+  io ? io.observe(el) : el.classList.add('in');
+});
+</script>
+</body>
+</html>
